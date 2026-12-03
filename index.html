@@ -1,0 +1,834 @@
+
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo web interactivo de Industria Gráfica Selva S.A.C. Diseño gráfico publicitario, gigantografías, papelería comercial, banners y productos de imprenta en Satipo, Junín, Perú.">
+  <title>Industria Gráfica Selva S.A.C. | Catálogo Web Interactivo — Primeros en Impresión de Alto Impacto</title>
+
+  <!-- Fuentes oficiales Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Estilos puros CSS3 -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animaciones/scroll-fx.css">
+
+  <!-- Icono de la empresa en la pestaña del navegador -->
+<link rel="icon" type="image/png" href="imagenes/mascota-selva.png">
+
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Barra Superior de Notificación y Contacto Oficial
+       ========================================================================== -->
+  <div class="barra-top" role="region" aria-label="Información empresarial">
+    <div class="contenedor barra-top-contenido">
+      <div class="barra-top-item">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span> 3 Sucursales <strong class="barra-top-destacado"></strong></span>
+      </div>
+      <div class="barra-top-item">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Atención y Cotizaciones: <a href="tel:954042504" class="barra-top-destacado">954 042 504</a></span>
+      </div>
+      <div class="barra-top-item">
+        <span>RUC: <strong class="barra-top-destacado">20600093089</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Encabezado Principal y Barra de Navegación
+       ========================================================================== -->
+       <header class="cabecera" id="cabecera">
+        <div class="contenedor cabecera-nav">
+      
+          <!-- Logotipo completo de la empresa -->
+          <a href="index.html#inicio" class="logo-enlace" aria-label="Inicio">
+            <img
+                src="imagenes/logo nuevo.png"
+                alt="Industria Gráfica Selva S.A.C."
+                class="logo-completo"
+            >
+        </a>
+
+      <!-- Menú de Navegación para Desktop -->
+      <nav aria-label="Navegación principal">
+        <ul class="menu-desktop">
+          <li><a href="index.html#inicio" class="menu-enlace">Inicio</a></li>
+<li><a href="catalogo/index.html#/catalogo" class="menu-enlace catalogo-destacado">Catálogo Web</a></li>
+<li><a href="index.html#servicios" class="menu-enlace">Servicios</a></li>
+<li><a href="index.html#nosotros" class="menu-enlace">Nosotros</a></li>
+<li><a href="contacto/contacto.html" class="menu-enlace">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecera-btn-cotizar">
+  <a
+    href="https://wa.me/51950433413?text=Hola%2C%20Industria%20Gr%C3%A1fica%20Selva.%20Quisiera%20realizar%20una%20consulta."
+    class="btn btn-fucsia"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Consultar ahora por WhatsApp"
+  >
+    <svgssS
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    Consultar ahora
+  </a>
+</div>
+
+      <!-- Botón Menú Móvil Hamburguesa -->
+      <button class="btn-hamburguesa" id="btnHamburguesa" type="button" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="linea-hamburguesa"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú Drawer para Móviles -->
+  <div class="backdrop-menu" id="backdropMenu"></div>
+  <aside class="menu-movil-drawer" id="menuMovilDrawer" aria-label="Menú para móviles">
+    <div class="menu-movil-superior">
+      <ul class="menu-movil-lista">
+        <li><a href="index.html#inicio" class="menu-movil-enlace">Inicio</a></li>
+<li><a href="catalogo/index.html#/catalogo" class="menu-movil-enlace catalogo-destacado">Explorar Catálogo</a></li>
+<li><a href="index.html#servicios" class="menu-movil-enlace">Nuestros Servicios</a></li>
+<li><a href="index.html#nosotros" class="menu-movil-enlace">Quiénes Somos</a></li>
+<li><a href="contacto/contacto.html" class="menu-movil-enlace">Datos de Contacto</a></li>
+      </ul>
+    </div>
+    <div class="menu-movil-inferior">
+      <a href="cotizacion/cotizacion.html" class="btn btn-fucsia" style="width: 100%;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Solicitar cotización
+      </a>
+      <div style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--gris-subtitulo); text-align: center;">
+        Jr. Colonos Fundadores 462, Satipo<br>
+        <strong style="color: var(--verde-principal);">Tel: 954 042 504</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       Portada Principal (Hero Comercial de Alto Impacto)
+       ========================================================================== -->
+  <main>
+    <section class="hero" id="inicio" aria-label="Portada Comercial">
+      <div class="hero-fondo-decoracion" aria-hidden="true">
+        <div class="hero-circulo-brillo brillo-1"></div>
+        <div class="hero-circulo-brillo brillo-2"></div>
+        <div class="hero-circulo-brillo brillo-3"></div>
+        <svg class="hero-rejilla-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-width="0.8" opacity="0.3"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#gridPattern)" />
+        </svg>
+      </div>
+
+      <div class="contenedor hero-contenido">
+        <!-- Textos y Llamadas a la Acción -->
+        <div class="hero-texto">
+          <div class="hero-badge-container">
+            <span class="hero-badge">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              LO MEJOR PARA TU NEGOCIO.
+            </span>
+          </div>
+
+          <h1 class="hero-titulo">
+            Transformamos tus ideas en <span class="destacado-turquesa">impresiones</span> de <span class="destacado-fucsia">alto impacto</span>
+          </h1>
+
+          <p class="hero-descripcion">
+            Especialistas en diseño gráfico profesional, gigantografías, publicidad impresa de gran formato y comercialización de productos gráficos de alta definición para impulsar tu marca y negocio.
+          </p>
+
+          <div class="hero-acciones">
+            <a href="catalogo/index.html#/catalogo" class="btn btn-fucsia">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              Explorar catálogo
+            </a>
+            <a href="cotizacion/cotizacion.html" class="btn btn-borde-blanco">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              Solicitar cotización
+            </a>
+          </div>
+
+          <div class="hero-puntos-clave">
+            <div class="hero-punto-item">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Impresión Full Color HD</span>
+            </div>
+            <div class="hero-punto-item">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Gran Formato y Gigantografías</span>
+            </div>
+            <div class="hero-punto-item">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Acabados de Precisión</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composición Visual del Hero -->
+        <div class="hero-visual">
+          <div class="hero-card-principal">
+            <div class="hero-card-img-wrapper">
+              <img src="https://images.pexels.com/photos/40241484/pexels-photo-40241484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Producción gráfica en alta definición" width="600" height="450">
+              <div class="hero-card-overlay">
+                <span class="hero-card-overlay-titulo">Tecnología de Impresión Gráfica</span>
+                <span class="hero-card-overlay-sub">Producción local en Satipo, Junín</span>
+              </div>
+            </div>
+
+            <!-- Barra CMYK gráfica decorativa -->
+            <div class="hero-cmyk-bar" aria-hidden="true">
+              <div class="cmyk-cyan" title="Cyan"></div>
+              <div class="cmyk-magenta" title="Magenta"></div>
+              <div class="cmyk-yellow" title="Yellow"></div>
+              <div class="cmyk-black" title="Black"></div>
+              <div class="cmyk-turquesa" title="Turquesa Selva"></div>
+            </div>
+          </div>
+
+          <!-- Badges flotantes ilustrativos -->
+          <div class="hero-flotante hero-flotante-1">
+            <div class="flotante-icono fucsia">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <div class="flotante-texto">
+              <strong>Acabados Premium</strong>
+              <span>Plastificado, UV y Troquelados</span>
+            </div>
+          </div>
+
+          <div class="hero-flotante hero-flotante-2">
+            <div class="flotante-icono turquesa">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="flotante-texto">
+              <strong>Catálogo Integrado</strong>
+              <span>Buscador rápido en segundos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ============================================================
+         SECCIÓN SERVICIOS · Catálogo interactivo compacto
+         ============================================================ -->
+    <section class="section services" id="servicios">
+      <div class="section-bg" aria-hidden="true">
+        <span class="bg-blob sb1"></span>
+        <span class="bg-blob sb2"></span>
+        <span class="bg-dots d-right"></span>
+      </div>
+
+      <div class="container">
+        <div class="sec-head rv" data-rv="up">
+          <span class="sec-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+            Especialidades Gráficas
+          </span>
+          <h2 class="sec-title">Nuestros servicios de <span class="grad-text">diseño e impresión</span></h2>
+          <p class="sec-lead">
+            Explora nuestras especialidades gráficas organizadas por categoría. Selecciona un filtro
+            y despliega cada servicio para conocer en detalle cómo podemos ayudarte.
+          </p>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="svc-filters rv" data-rv="up" style="--rvd:120ms">
+          <div class="filters-track" id="filtersTrack" role="tablist" aria-label="Filtrar servicios por categoría">
+            <span class="filter-ink" id="filterInk" aria-hidden="true"></span>
+            <button class="filter-btn is-active" data-filter="todos" role="tab" aria-selected="true">
+              Todos los servicios <span class="fb-count" data-count></span>
+            </button>
+            <button class="filter-btn" data-filter="diseno" role="tab" aria-selected="false">
+              <span class="fb-dot" style="--dot:#E91E83"></span>Diseño Gráfico <span class="fb-count" data-count></span>
+            </button>
+            <button class="filter-btn" data-filter="impresion" role="tab" aria-selected="false">
+              <span class="fb-dot" style="--dot:#089279"></span>Impresión Especializada <span class="fb-count" data-count></span>
+            </button>
+            <button class="filter-btn" data-filter="acabados" role="tab" aria-selected="false">
+              <span class="fb-dot" style="--dot:#087D6C"></span>Acabados y Post-prensa <span class="fb-count" data-count></span>
+            </button>
+            <button class="filter-btn" data-filter="personalizacion" role="tab" aria-selected="false">
+              <span class="fb-dot" style="--dot:#006F60"></span>Personalización y Asesoría <span class="fb-count" data-count></span>
+            </button>
+          </div>
+          <p class="svc-count" id="svcCount" aria-live="polite"></p>
+        </div>
+
+        <!-- Catálogo dinámico: se renderiza desde js/main.js -->
+        <ul class="svc-list" id="svcList"></ul>
+
+        <p class="svc-cta-line rv" data-rv="up">
+          ¿Tienes un proyecto especial o un pedido institucional?
+          <a href="contacto/contacto.html">Conversemos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN NOSOTROS · Identidad y Respaldo
+         ============================================================ -->
+    <section class="section about" id="nosotros">
+      <div class="section-bg" aria-hidden="true">
+        <span class="bg-blob ab1"></span>
+        <span class="bg-blob ab2"></span>
+      </div>
+
+      <div class="container">
+        <div class="sec-head rv" data-rv="up">
+          <span class="sec-label sec-label--fucsia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>
+            Identidad y Respaldo
+          </span>
+          <h2 class="sec-title">Quiénes somos y <span class="grad-text">nuestro compromiso</span></h2>
+          <p class="sec-lead">
+            Trayectoria, identidad y compromiso: conoce la historia de Industria Gráfica Selva,
+            nuestro emblema y los principios que guían cada proyecto que entregamos.
+          </p>
+        </div>
+
+        <!-- ============ A + B · HISTORIA: TEXTO, LÍNEA DE TIEMPO Y DOS IMÁGENES ============ -->
+        <div class="history">
+          <div class="history-text rv" data-rv="left">
+            <span class="block-kicker">Desde 2008 · Satipo, Junín</span>
+            <h3 class="block-title">Nuestra historia: <span class="grad-text">crecimiento, identidad y evolución</span></h3>
+
+            <p>
+              Industria Gráfica Selva nació en <strong>2008</strong>, fundada por <strong>Elmer Huaringa
+              y Karyna Herhuay</strong>, quienes llegaron desde Lima a Satipo con la visión de desarrollar
+              un negocio gráfico más organizado y estructurado. Sus inicios fueron bajo el nombre
+              <strong>«Copias e Impresiones Selva»</strong>, ofreciendo servicios básicos en un mercado
+              con poca oferta.
+            </p>
+
+           <div class="hc rv" data-rv="up">
+  <input type="radio" name="hc" id="hc1" checked>
+  <input type="radio" name="hc" id="hc2">
+  <input type="radio" name="hc" id="hc3">
+  <input type="radio" name="hc" id="hc4">
+  <input type="radio" name="hc" id="hc5">
+  <input type="radio" name="hc" id="hc6">
+  <input type="radio" name="hc" id="hc7">
+  <input type="radio" name="hc" id="hc8">
+  <input type="radio" name="hc" id="hc9">
+
+  <div class="hc__viewport">
+    <ul class="hc__pista">
+
+      <li class="hc__slide">
+        <img src="imagenes/copias.png" alt="Logo de Copias e Impresiones Selva" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie"><b>2008</b> LOGO - Copias e Impresiones Selva</span>
+        <label for="hc9" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc2" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/tiendas antiguo.png" alt="Las tiendas antiguas" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie"><b>TIENDAS</b> Las tiendas antiguas - integrando rubro de gigantografía</span>
+        <label for="hc1" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc3" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/2020.jpeg" alt="Colaboradores en 2020" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie"><b>COLABORADORES</b> Año 2020</span>
+        <label for="hc2" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc4" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/mascota.jpeg" alt="Mascota de Industria Gráfica Selva" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie">Mascota</span>
+        <label for="hc3" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc5" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/forma.jpeg" alt="Área de formatería" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie">Área de Formatería</span>
+        <label for="hc4" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc6" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/estruc.jpeg" alt="Área de estructura" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie">Área de Estructura</span>
+        <label for="hc5" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc7" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/WhatsApp Image 2026-11-22 at 10.36.44 AM.jpeg" alt="Área de impresión" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie">Área de Impresión</span>
+        <label for="hc6" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc8" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/nuevo.png" alt="Instalaciones y maquinaria actual de Industria Gráfica Selva" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie"><b>Hoy</b> Industria Gráfica Selva</span>
+        <label for="hc7" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc9" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+      <li class="hc__slide">
+        <img src="imagenes/capacitacion.jpeg" alt="Capacitación de colaboradores" loading="lazy" onerror="this.style.display='none'">
+        <span class="hc__pie"><b>COLABORADORES</b> Capacitación</span>
+        <label for="hc8" class="hc__flecha hc__flecha--prev" aria-label="Anterior">‹</label>
+        <label for="hc1" class="hc__flecha hc__flecha--next" aria-label="Siguiente">›</label>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="hc__puntos">
+    <label for="hc1" aria-label="Imagen 1"></label>
+    <label for="hc2" aria-label="Imagen 2"></label>
+    <label for="hc3" aria-label="Imagen 3"></label>
+    <label for="hc4" aria-label="Imagen 4"></label>
+    <label for="hc5" aria-label="Imagen 5"></label>
+    <label for="hc6" aria-label="Imagen 6"></label>
+    <label for="hc7" aria-label="Imagen 7"></label>
+    <label for="hc8" aria-label="Imagen 8"></label>
+    <label for="hc9" aria-label="Imagen 9"></label>
+  </div>
+</div>
+            <!-- Línea de tiempo -->
+            <div class="tl">
+              <div class="tl-item">
+                <span class="tl-node" aria-hidden="true"></span>
+                <span class="tl-year">2008</span>
+                <div class="tl-body">
+                  <h4>Copias e Impresiones Selva</h4>
+                  <p>Los fundadores inician operaciones en Satipo ofreciendo servicios básicos de copiado e impresión.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-node" aria-hidden="true"></span>
+                <span class="tl-year">2010</span>
+                <div class="tl-body">
+                  <h4>Nueva sede en Pangoa</h4>
+                  <p>La confianza de los clientes impulsa la apertura de una sede en Pangoa, uno de los primeros establecimientos del rubro en el distrito.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-node" aria-hidden="true"></span>
+                <span class="tl-year">2014</span>
+                <div class="tl-body">
+                  <h4>Expansión a Mazamari</h4>
+                  <p>Se amplía la presencia con una sede en Mazamari y comienza la incorporación de equipos especializados, como la máquina de gigantografía de gran formato.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-node" aria-hidden="true"></span>
+                <span class="tl-year">2015</span>
+                <div class="tl-body">
+                  <h4>Industria Gráfica Selva</h4>
+                  <p>El negocio se consolida formalmente como Industria Gráfica Selva, iniciando una nueva etapa de profesionalización y posicionamiento.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="history-close">
+              Con los años, la marca desarrolló una identidad visual más estructurada, incorporando como
+              símbolo representativo al <strong>Gallito de las rocas</strong>, ave emblemática de la región.
+              Asimismo, estableció alianzas y contratos para brindar servicios de copiado e impresión a
+              distintas <strong>entidades públicas</strong>. Hoy cuenta con aproximadamente
+              <strong>25 colaboradores</strong> y continúa creciendo.
+            </p>
+
+            <div class="chips hist-chips">
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>
+                Gallito de las rocas
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>
+                Alianzas con entidades públicas
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                ≈ 25 colaboradores
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Separador de tinta -->
+        <div class="ink-divider rv" data-rv="scale" aria-hidden="true">
+          <span class="il-line"></span>
+          <span class="il-drop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+          </span>
+          <span class="il-line"></span>
+        </div>
+
+        <!-- ============ C · EMBLEMA E IDENTIDAD EMPRESARIAL ============ -->
+        <div class="emblem-band rv" data-rv="up">
+          <span class="eb-glow g1" aria-hidden="true"></span>
+          <span class="eb-glow g2" aria-hidden="true"></span>
+          <span class="eb-dots" aria-hidden="true"></span>
+
+          <div class="emblem-visual" data-frame>
+            <span class="emblem-ring" aria-hidden="true"></span>
+            <span class="emblem-ring r2" aria-hidden="true"></span>
+            <div class="emblem-img-wrap">
+              <img src="imagenes/mascota-selva.png" alt="Emblema oficial de Industria Gráfica Selva S.A.C." data-fallback>
+              <div class="emblem-ph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+                <strong>Emblema oficial</strong>
+                <span>imagenes/logo-emblema.svg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="emblem-info">
+            <span class="eb-kicker">Emblema e identidad</span>
+            <h3>El Gallito de las rocas, símbolo de nuestra tierra</h3>
+            <p>
+              Nuestro emblema incorpora al <strong>Gallito de las rocas</strong>, ave emblemática de la
+              región, como símbolo de identidad territorial y diferenciación: el orgullo de una empresa
+              gráfica nacida en la selva central del Perú.
+            </p>
+
+            <div class="loc-card">
+              <span class="loc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div class="loc-text">
+                <strong>Sede San Martin de PANGOA, JUNÍN</strong>
+                <span>Ucayali N.º 465</span>
+              </div>
+            </div>
+
+            <div class="chips chips--dark">
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                Desde 2008
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Satipo · Pangoa · Mazamari
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                ≈ 25 colaboradores
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ D · QUIÉNES SOMOS ============ -->
+        <div class="about-quote rv" data-rv="up">
+          <span class="aq-kicker">Quiénes somos</span>
+          <svg class="aq-mark" viewBox="0 0 48 36" fill="none" aria-hidden="true">
+            <path d="M20 0v14c0 12-6 20-16 22l-2-4c6-2 9-6 10-12H2V0h18zm26 0v14c0 12-6 20-16 22l-2-4c6-2 9-6 10-12h-10V0h18z" fill="url(#gradQuote)"/>
+            <defs><linearGradient id="gradQuote" x1="0" y1="0" x2="48" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#35D6C0"/><stop offset="1" stop-color="#089279"/></linearGradient></defs>
+          </svg>
+          <p class="aq-text">
+            «Industria Gráfica Selva S.A.C. ofrece <mark>productos y servicios de diseño gráfico,
+            impresión y acabados</mark>, orientados a satisfacer las necesidades de
+            <mark>personas, instituciones, empresas y negocios</mark> de Pangoa, Mazamari, Satipo y localidades cercanas».
+          </p>
+        </div>
+
+        <!-- ============ E · MISIÓN Y VISIÓN ============ -->
+        <div class="mv-grid">
+          <article class="mv-card mv-mision rv" data-rv="left">
+            <span class="mv-deco" aria-hidden="true"></span>
+            <span class="mv-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+            </span>
+            <span class="mv-label">Nuestra misión</span>
+            <h3 class="mv-title">Soluciones confiables, en cada entrega</h3>
+            <p class="mv-text">
+              «Entregar soluciones gráficas confiables y de alta calidad mediante el aprovechamiento
+              del talento humano capacitado, la optimización continua de procesos y la constante
+              búsqueda de la satisfacción de nuestros clientes».
+            </p>
+            <span class="mv-line" aria-hidden="true"></span>
+          </article>
+
+          <article class="mv-card mv-vision rv" data-rv="right" style="--rvd:140ms">
+            <span class="mv-glow" aria-hidden="true"></span>
+            <span class="mv-glow g2" aria-hidden="true"></span>
+            <span class="mv-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <span class="mv-label">Nuestra visión al 2030</span>
+            <h3 class="mv-title">La empresa gráfica más querida</h3>
+            <p class="mv-text">
+              «Ser la empresa gráfica más querida, valorada y reconocida por su excelencia en
+              servicio, calidad e innovación gráfica, referente en el sector al 2030».
+            </p>
+            <span class="mv-line" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <!-- Valores Corporativos Documentados -->
+        <div class="valores-contenedor revelar-elemento">
+          <div class="valores-titulo-box">
+            <h3>Nuestros valores empresariales</h3>
+            <p>Principios fundamentales que guían cada uno de nuestros procesos de diseño, producción y atención.</p>
+          </div>
+
+          <div class="valores-grid">
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <strong>Cliente primero</strong>
+                <span>Prioridad absoluta a la satisfacción y requerimientos de cada cliente.</span>
+              </div>
+            </div>
+
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <strong>Calidad y detalle</strong>
+                <span>Cuidado minucioso en colores, corte, gramajes y acabados finales.</span>
+              </div>
+            </div>
+
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <strong>Trabajo en equipo</strong>
+                <span>Coordinación armónica entre diseñadores, maquinistas y atención.</span>
+              </div>
+            </div>
+
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <div>
+                <strong>Innovación continua</strong>
+                <span>Adopción de nuevas tendencias y mejoras tecnológicas en impresión.</span>
+              </div>
+            </div>
+
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <strong>Comunicación efectiva</strong>
+                <span>Claridad en los requerimientos, plazos de entrega y asesoramiento.</span>
+              </div>
+            </div>
+
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <strong>Integridad laboral</strong>
+                <span>Honestidad, transparencia y rectitud en cada trabajo encomendado.</span>
+              </div>
+            </div>
+
+            <div class="valor-item">
+              <div class="valor-icono">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div>
+                <strong>Responsabilidad</strong>
+                <span>Cumplimiento riguroso con los estándares operativos de producción.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ==========================================================================
+       Pie de Página Corporativo (Footer)
+       ========================================================================== -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-grid">
+        
+        <!-- Columna 1: Identidad Corporativa -->
+        <div class="pie-col-empresa">
+          <a href="#inicio" class="pie-logo-enlace">
+            <div class="pie-logo-icono">
+              <img src="imagenes/mascota-selva.png" alt="Emblema Gallito" width="36" height="36">
+            </div>
+            <div class="pie-logo-nombre">INDUSTRIA GRÁFICA <span>SELVA</span></div>
+          </a>
+          <p class="pie-eslogan">“Primeros en impresión de alto impacto”</p>
+          <div class="pie-ruc-badge">
+            <span>RUC:</span> <strong>20600093089</strong>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.7);">
+            Especialistas en diseño publicitario, gigantografías, papelería comercial y acabados de post-prensa en Satipo, Junín.
+          </p>
+        </div>
+
+        <!-- Columna 2: Navegación Rápida -->
+        <div>
+          <h4 class="pie-titulo">Navegación</h4>
+          <ul class="pie-enlaces-lista">
+            <li><a href="#inicio" class="pie-enlace">Inicio</a></li>
+            <li><a href="catalogo/index.html#/catalogo" class="pie-enlace">Catálogo Gráfico</a></li>
+            <li><a href="#servicios" class="pie-enlace">Servicios Especializados</a></li>
+            <li><a href="#nosotros" class="pie-enlace">Quiénes Somos</a></li>
+            <li><a href="cotizacion/cotizacion.html" class="pie-enlace">Solicitar Cotización</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Categorías del Catálogo -->
+        <div>
+          <h4 class="pie-titulo">Categorías</h4>
+          <ul class="pie-enlaces-lista">
+            <li><a href="catalogo/index.html#/catalogo" class="pie-enlace">Publicidad de Gran Formato</a></li>
+            <li><a href="catalogo/index.html#/catalogo" class="pie-enlace">Papelería Comercial</a></li>
+            <li><a href="catalogo/index.html#/catalogo" class="pie-enlace">Publicidad Impresa</a></li>
+            <li><a href="catalogo/index.html#/catalogo" class="pie-enlace">Material Institucional</a></li>
+            <li><a href="catalogo/index.html#/catalogo" class="pie-enlace">Productos Personalizados</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Contacto Documentado -->
+        <div>
+          <h4 class="pie-titulo">Contacto Oficial</h4>
+          <div class="pie-datos-directos">
+            <div class="pie-dato-fila">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Ucayali N.º 465, Pangoa, Junín, Perú</span>
+            </div>
+            <div class="pie-dato-fila">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Jr. Colonos fundadores N.º 462, Satipo, Junín, Perú</span>
+            </div>
+            <div class="pie-dato-fila">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Av. La cultura S/N, Mazamari, Junín, Perú</span>
+            </div>
+            <div class="pie-dato-fila">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:950434653" style="color: var(--turquesa-luminoso); font-weight: 700;">954 042 504</a>
+            </div>
+            <div class="pie-dato-fila">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:950435654" style="color: var(--turquesa-luminoso); font-weight: 700;">954 042 504</a>
+            </div>
+            <div class="pie-dato-fila">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:950433413" style="color: var(--turquesa-luminoso); font-weight: 700;">954 042 504</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Derechos Reservados -->
+      <div class="pie-copy-barra">
+        <p>© 2025 Industria Gráfica Selva S.A.C. Todos los derechos reservados. RUC 20600093089.</p>
+        <p>Satipo, Junín, Perú · Primeros en impresión de alto impacto.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Botones Flotantes de Contacto Rápido y Subir
+       ========================================================================== -->
+  <div class="flotante-contacto-rapido">
+    <a href="https://wa.me/51954042504?text=Hola%20Industria%20Gr%C3%A1fica%20Selva%20S.A.C.,%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios" 
+       class="btn-flotante-ws" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       title="Consultar por WhatsApp (954042504)" 
+       aria-label="Contactar por WhatsApp Oficial">
+      <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.306C8.441 21.528 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+      </svg>
+    </a>
+    <button type="button" class="btn-volver-arriba" id="btnVolverArriba" title="Volver al inicio" aria-label="Volver arriba">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast de Notificación -->
+  <div class="toast-notificacion" id="toastNotificacion" role="status" aria-live="polite">
+    <svg class="toast-icono" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span id="toastMensaje">Notificación</span>
+  </div>
+
+  <!-- JavaScript Puro -->
+  <script src="script.js"></script>
+  <script src="animaciones/scroll-fx.js"></script>
+</body>
+</html>

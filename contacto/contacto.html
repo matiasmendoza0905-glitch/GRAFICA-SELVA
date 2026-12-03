@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo interactivo de productos y servicios gráficos de Industria Gráfica Selva S.A.C.">
+  <title>Catálogo Web | Industria Gráfica Selva S.A.C.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contacto.css">
+  <link rel="stylesheet" href="../animaciones/scroll-fx.css">
+<!-- Icono de la empresa -->
+    <link rel="icon" type="image/png" href="../imagenes/mascota-selva.png">
+<body>
+
+
+       <div class="barra-top" role="region" aria-label="Información empresarial">
+        <div class="contenedor barra-top-contenido">
+          <div class="barra-top-item">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span> 3 Sucursales <strong class="barra-top-destacado"></strong></span>
+          </div>
+          <div class="barra-top-item">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Atención y Cotizaciones: <a href="tel:954042504" class="barra-top-destacado">954 042 504</a></span>
+          </div>
+          <div class="barra-top-item">
+            <span>RUC: <strong class="barra-top-destacado">20600093089</strong></span>
+          </div>
+        </div>
+      </div>
+
+<!-- ======================== 02. CABECERA Y NAVEGACIÓN ===================== -->
+  <header class="cabecera" id="cabecera">
+        <div class="contenedor cabecera-nav">
+      
+          <!-- Logotipo completo de la empresa -->
+          <a href="../index.html#inicio" class="logo-enlace" aria-label="Inicio">
+            <img
+                src="../imagenes/logo nuevo.png"
+                alt="Industria Gráfica Selva S.A.C."
+                class="logo-completo"
+            >
+        </a>
+
+      <!-- Menú de Navegación para Desktop -->
+      <nav aria-label="Navegación principal">
+        <ul class="menu-desktop">
+          <li><a href="../index.html#inicio" class="menu-enlace">Inicio</a></li>
+<li><a href="../catalogo/index.html#/catalogo" class="menu-enlace catalogo-destacado">Catálogo Web</a></li>
+<li><a href="../index.html#servicios" class="menu-enlace">Servicios</a></li>
+<li><a href="../index.html#nosotros" class="menu-enlace">Nosotros</a></li>
+<li><a href="contacto.html" class="menu-enlace">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecera-btn-cotizar">
+  <a
+    href="https://wa.me/51950433413?text=Hola%2C%20Industria%20Gr%C3%A1fica%20Selva.%20Quisiera%20realizar%20una%20consulta."
+    class="btn btn-fucsia"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Consultar ahora por WhatsApp"
+  >
+    <svg
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    Consultar ahora
+  </a>
+</div>
+
+      <!-- Botón Menú Móvil Hamburguesa -->
+      <button class="btn-hamburguesa" id="btnHamburguesa" type="button" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="linea-hamburguesa"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú Drawer para Móviles -->
+  <div class="backdrop-menu" id="backdropMenu"></div>
+  <aside class="menu-movil-drawer" id="menuMovilDrawer" aria-label="Menú para móviles">
+    <div class="menu-movil-superior">
+      <ul class="menu-movil-lista">
+        <li><a href="../index.html#inicio" class="menu-movil-enlace">Inicio</a></li>
+<li><a href="../catalogo/index.html#/catalogo" class="menu-movil-enlace catalogo-destacado">Explorar Catálogo</a></li>
+<li><a href="../index.html#servicios" class="menu-movil-enlace">Nuestros Servicios</a></li>
+<li><a href="../index.html#nosotros" class="menu-movil-enlace">Quiénes Somos</a></li>
+<li><a href="contacto.html" class="menu-movil-enlace">Datos de Contacto</a></li>
+      </ul>
+    </div>
+    <div class="menu-movil-inferior">
+      <a href="../cotizacion/cotizacion.html" class="btn btn-fucsia" style="width: 100%;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Solicitar cotización
+      </a>
+      <div style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--gris-subtitulo); text-align: center;">
+        Jr. Colonos Fundadores 462, Satipo<br>
+        <strong style="color: var(--verde-principal);">Tel: 954 042 504</strong>
+      </div>
+    </div>
+  </aside>
+
+
+<!-- =========================================================
+     03. BLOQUE PERMANENTE DE CONTACTO, CORREO Y REDES SOCIALES
+     CONTACTOS VISIBLES EN LA PÁGINA; SIN PANEL DESPLEGABLE
+     =========================================================
+     CONTACTO, CORREO Y REDES SOCIALES
+     Visible en la página, antes del pie corporativo
+     ========================================================= -->
+
+<section class="fondo-contacto" id="contacto">
+  <div class="contenedor">
+    <div class="contacto-intro">
+      <span class="contacto-etiqueta">ESTAMOS PARA ATENDERTE</span>
+      <h2>Conectemos contigo</h2>
+      <p>Estamos listos para ayudarte con tus proyectos gráficos.
+         Escríbenos, llámanos o visítanos.</p>
+    </div>
+
+    <div class="contacto-tarjetas">
+      <article class="contacto-card contacto-card-principal">
+        <div class="contacto-icono contacto-icono-ws" aria-hidden="true">☎</div>
+        <span class="contacto-card-etiqueta">ATENCIÓN Y COTIZACIONES</span>
+        <h3>Hablemos de tu proyecto</h3>
+        <p>Comunícate con nuestro equipo para solicitar información y cotizaciones.</p>
+        <a class="contacto-dato" href="tel:+51954042504">950 434 653</a>
+        <div class="contacto-botones">
+          <a class="contacto-btn contacto-btn-verde"
+             href="https://wa.me/51950434653" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="contacto-btn contacto-btn-claro" href="tel:+51954042504">Llamar</a>
+        </div>
+
+        <a class="contacto-dato" href="tel:+51950433413">950 433 413</a>
+        <div class="contacto-botones">
+          <a class="contacto-btn contacto-btn-verde"
+             href="https://wa.me/51950433413" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="contacto-btn contacto-btn-claro" href="tel:+51950433413">Llamar</a>
+        </div>
+
+        <a class="contacto-dato" href="tel:+51950435654">950 435 654</a>
+         <div class="contacto-botones">
+          <a class="contacto-btn contacto-btn-verde"
+             href="https://wa.me/51950435654" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="contacto-btn contacto-btn-claro" href="tel:+51950435654">Llamar</a>
+        </div>
+      </article>
+
+      <article class="contacto-card">
+  <div class="contacto-icono contacto-icono-correo" aria-hidden="true">✉</div>
+  <span class="contacto-card-etiqueta">CORREO ELECTRÓNICO</span>
+  <h3>Escríbenos por Gmail</h3>
+  <p>Envíanos tus consultas, solicitudes y archivos para cotizar.</p>
+  <a class="contacto-dato contacto-correo-dato" href="mailto:industriagrafica.selva@gmail.com">industriagrafica.selva@gmail.com</a>
+  <a class="contacto-btn contacto-btn-fucsia"
+     href="mailto:industriagrafica.selva@gmail.com">Enviar un correo</a>
+</article>
+
+      <article class="contacto-card">
+        <div class="contacto-icono contacto-icono-ubicacion" aria-hidden="true">⌖</div>
+        <span class="contacto-card-etiqueta">VISÍTANOS</span>
+        <h3>Estamos en 3 Lugares</h3>
+        <p>Te esperamos para atender tus proyectos de impresión y publicidad.</p>
+        <strong class="contacto-dato">Jr. Colonos Fundadores N.º 462</strong>
+        <span class="contacto-ciudad">Satipo, Junín, Perú</span>
+        <strong class="contacto-dato">Ucayali N.º 465</strong>
+        <span class="contacto-ciudad">Pangoa, Junín, Perú</span>
+        <strong class="contacto-dato">Calle 7 de Junio S/N - Frente al parque pangoa</strong>
+        <span class="contacto-ciudad">Pangoa, Junín, Perú</span>
+        <strong class="contacto-dato">Av. La cultura S/N</strong>
+        <span class="contacto-ciudad">Mazamari, Junín, Perú</span>
+      </article>
+    </div>
+
+<!-- SECCIÓN "SÍGUENOS" · pegar donde quieras que aparezca el banner -->
+<section class="sg" id="siguenos" aria-labelledby="sg-titulo">
+  <div class="sg__aurora" aria-hidden="true"></div>
+
+  <!-- Rollo de canela decorativo que gira lento -->
+  <svg class="sg__rollo" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".25"/>
+    <path d="M100 100 m0 0 a6 6 0 0 1 12 0 a14 14 0 0 1-28 0 a24 24 0 0 1 48 0 a36 36 0 0 1-72 0 a50 50 0 0 1 100 0 a64 64 0 0 1-128 0 a78 78 0 0 1 156 0"
+          fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+
+  <div class="sg__texto">
+    <p class="sg__eyebrow"><span class="sg__punto"></span>Síguenos</p>
+    <h2 class="sg__titulo" id="sg-titulo">Descubre nuestro trabajo</h2>
+    <p class="sg__desc">Conoce nuestros rollos de canela, proyectos y novedades en nuestras redes sociales.</p>
+  </div>
+
+  <div class="sg__botones">
+    <!-- 👇 AQUÍ VAN TUS ENLACES: cambia solo lo que está entre comillas en href -->
+    <a class="sg__btn sg__btn--fb" href="https://www.facebook.com/share/1E9iQy6YYt/"
+       target="_blank" rel="noopener noreferrer" aria-label="Facebook de Samkaneli (se abre en otra pestaña)" style="--i:0">
+      <span class="sg__icono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></span>
+      <span>Facebook</span>
+    </a>
+
+    <a class="sg__btn sg__btn--ig" href="https://www.instagram.com/industriagraficaselva?cplk=MXA5ZGUxYXB4Z205"
+       target="_blank" rel="noopener noreferrer" aria-label="Instagram de Samkaneli (se abre en otra pestaña)" style="--i:1">
+      <span class="sg__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span>Instagram</span>
+    </a>
+
+    <a class="sg__btn sg__btn--tt" href="https://www.tiktok.com/@industriagraficaselva?is_from_webapp=1&sender_device=pc"
+       target="_blank" rel="noopener noreferrer" aria-label="TikTok de Samkaneli (se abre en otra pestaña)" style="--i:2">
+      <span class="sg__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v11a4 4 0 1 1-4-4"/><path d="M15 3c.3 2.6 2 4.3 5 4.6"/></svg></span>
+      <span>TikTok</span>
+    </a>
+  </div>
+</section>
+
+<!-- =========================
+     SECCIÓN: NUESTRAS SUCURSALES
+========================= -->
+<section class="sucursales" id="sucursales">
+  <div class="contenedor-sucursales">
+
+    <div class="sucursales-encabezado">
+      <span class="sucursales-etiqueta">INDUSTRIA GRÁFICA SELVA S.A.C.</span>
+      <h2>Nuestras <span>sucursales</span></h2>
+      <p>
+        Estamos cerca de ti para ofrecerte soluciones gráficas,
+        impresiones y publicidad de alto impacto.
+      </p>
+    </div>
+
+    <div class="sucursales-grid">
+
+      <!-- SUCURSAL 1 -->
+      <article class="sucursal-card">
+        <div class="sucursal-imagen">
+          <img
+            src="../imagenes/gigantografias-selva.png"
+            alt="Instalaciones de la sede principal de Industria Gráfica Selva"
+            loading="lazy"
+          >
+          <span class="sucursal-numero">01</span>
+        </div>
+
+        <div class="sucursal-info">
+          <span class="sucursal-tipo">NUESTRA SUCURSAL</span>
+          <h3>SATIPO</h3>
+
+          <p class="sucursal-direccion">
+            <span aria-hidden="true">📍</span>
+            Jr. Colonos Fundadores N.º 462, Satipo, Junín
+          </p>
+
+          <!-- MAPA DE LA SUCURSAL 1 -->
+          <div class="sucursal-mapa">
+            <iframe
+              src="https://maps.google.com/maps?q=Jr.%20Colonos%20Fundadores%20462%2C%20Satipo%2C%20Junin%2C%20Peru&output=embed"
+              title="Mapa de la sede principal de Industria Gráfica Selva en Satipo"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <a
+            class="sucursal-boton"
+            href="https://www.google.com/maps/search/?api=1&query=Jr.+Colonos+Fundadores+462+Satipo+Junin+Peru"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver ubicación en Google Maps
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- SUCURSAL 2 -->
+      <article class="sucursal-card">
+        <div class="sucursal-imagen">
+          <img
+            src="../imagenes/mazamari.jpeg"
+            alt="Instalaciones de la segunda sucursal de Industria Gráfica Selva"
+            loading="lazy"
+          >
+          <span class="sucursal-numero">02</span>
+        </div>
+
+        <div class="sucursal-info">
+          <span class="sucursal-tipo">NUESTRA SUCURSAL</span>
+          <h3>MAZAMARI</h3>
+
+          <p class="sucursal-direccion">
+            <span aria-hidden="true">📍</span>
+            487 Av. la Cultura, Mazamari, Junín
+          </p>
+
+          <!-- MAPA DE LA SUCURSAL 2 -->
+          <div class="sucursal-mapa sucursal-mapa-pendiente">
+            <iframe
+  src="https://maps.google.com/maps?q=487%20Av.%20la%20Cultura%2C%20Mazamari%2C%20Junin%2C%20Peru&output=embed"
+  title="Mapa de la sucursal de Mazamari"
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+  allowfullscreen>
+</iframe>
+            <span class="mapa-aviso">
+              
+            </span>
+          </div>
+
+          <a
+            class="sucursal-boton"
+            href="https://www.google.com/maps/search/?api=1&query=Industria+Grafica+Selva+Satipo+Junin"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buscar ubicación
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- SUCURSAL 3 -->
+      <article class="sucursal-card">
+        <div class="sucursal-imagen">
+          <img
+            src="../imagenes/pangoa.jpeg"
+            alt="Instalaciones de la tercera sucursal de Industria Gráfica Selva"
+            loading="lazy"
+          >
+          <span class="sucursal-numero">03</span>
+        </div>
+
+        <div class="sucursal-info">
+          <span class="sucursal-tipo">SEDE PRINCIPAL</span>
+          <h3>SAN MARTIN DE PANGOA</h3>
+
+          <p class="sucursal-direccion">
+            <span aria-hidden="true">📍</span>
+            449 Ca. Ucayali, San Martín de Pangoa, Junín
+          </p>
+
+          <!-- MAPA DE LA SUCURSAL 3 -->
+          <div class="sucursal-mapa">
+            <iframe
+              src="https://maps.google.com/maps?q=449%20Ca.%20Ucayali%2C%20San%20Martin%20de%20Pangoa%2C%20Junin%2C%20Peru&output=embed"
+              title="Mapa de la sucursal de Industria Gráfica Selva en San Martín de Pangoa"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <a
+            class="sucursal-boton"
+            href="https://www.google.com/maps/place/Ca.+Ucayali+449,+San+Mart%C3%ADn+de+Pangoa+12321/@-11.4286935,-74.4895565,781a,75y,16.55h,89.95t/data=!3m7!1e1!3m5!1sUtObzoPEWdoT16puYCrNFg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0.05005554517741473%26panoid%3DUtObzoPEWdoT16puYCrNFg%26yaw%3D16.547114248860336!7i16384!8i8192!4m6!3m5!1s0x910b918366e45c7d:0x9cf12c5ff6bcf96e!8m2!3d-11.4288216!4d-74.489409!16s%2Fg%2F11jymfk7k8?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buscar ubicación
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+  </div><!-- /.contenedor de fondo-contacto -->
+</section><!-- /section.fondo-contacto -->
+
+<!-- ==========================================================================
+       Pie de Página Corporativo (Footer)
+       ========================================================================== -->
+       <footer class="pie-pagina">
+        <div class="contenedor">
+          <div class="pie-grid">
+            
+            <!-- Columna 1: Identidad Corporativa -->
+            <div class="pie-col-empresa">
+              <a href="../index.html#inicio" class="pie-logo-enlace">
+                <div class="pie-logo-icono">
+                  <img src="../imagenes/mascota-selva.png" alt="Emblema Gallito" width="36" height="36">
+                </div>
+                <div class="pie-logo-nombre">INDUSTRIA GRÁFICA <span>SELVA</span></div>
+              </a>
+              <p class="pie-eslogan">“Primeros en impresión de alto impacto”</p>
+              <div class="pie-ruc-badge">
+                <span>RUC:</span> <strong>20600093089</strong>
+              </div>
+              <p style="font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.7);">
+                Especialistas en diseño publicitario, gigantografías, papelería comercial y acabados de post-prensa en Satipo, Junín.
+              </p>
+            </div>
+    
+            <!-- Columna 2: Navegación Rápida -->
+            <div>
+              <h4 class="pie-titulo">Navegación</h4>
+              <ul class="pie-enlaces-lista">
+                <li><a href="../index.html#inicio" class="pie-enlace">Inicio</a></li>
+                <li><a href="../catalogo/index.html#/catalogo" class="pie-enlace">Catálogo Gráfico</a></li>
+                <li><a href="../index.html#servicios" class="pie-enlace">Servicios Especializados</a></li>
+                <li><a href="../index.html#nosotros" class="pie-enlace">Quiénes Somos</a></li>
+                <li><a href="../cotizacion/cotizacion.html" class="pie-enlace">Solicitar Cotización</a></li>
+              </ul>
+            </div>
+    
+            <!-- Columna 3: Categorías del Catálogo -->
+            <div>
+              <h4 class="pie-titulo">Categorías</h4>
+              <ul class="pie-enlaces-lista">
+                <li><a href="../catalogo/index.html#/catalogo" class="pie-enlace">Publicidad de Gran Formato</a></li>
+                <li><a href="../catalogo/index.html#/catalogo" class="pie-enlace">Papelería Comercial</a></li>
+                <li><a href="../catalogo/index.html#/catalogo" class="pie-enlace">Publicidad Impresa</a></li>
+                <li><a href="../catalogo/index.html#/catalogo" class="pie-enlace">Material Institucional</a></li>
+                <li><a href="../catalogo/index.html#/catalogo" class="pie-enlace">Productos Personalizados</a></li>
+              </ul>
+            </div>
+    
+            <!-- Columna 4: Contacto Documentado -->
+            <div>
+              <h4 class="pie-titulo">Contacto Oficial</h4>
+              <div class="pie-datos-directos">
+                <div class="pie-dato-fila">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span>Jr. Colonos Fundadores N.º 462, Satipo, Junín, Perú</span>
+                </div>
+                <div class="pie-dato-fila">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  <a href="tel:954042504" style="color: var(--turquesa-luminoso); font-weight: 700;">954 042 504</a>
+                </div>
+              </div>
+            </div>
+    
+          </div>
+    
+          <!-- Barra de Derechos Reservados -->
+          <div class="pie-copy-barra">
+            <p>© 2026 Industria Gráfica Selva S.A.C. Todos los derechos reservados. RUC 20600093089.</p>
+            <p>Satipo, Junín, Perú · Primeros en impresión de alto impacto.</p>
+          </div>
+        </div>
+      </footer>
+    
+      <!-- ==========================================================================
+           Botones Flotantes de Contacto Rápido y Subir
+           ========================================================================== -->
+      <div class="flotante-contacto-rapido">
+        <a href="https://wa.me/51954042504?text=Hola%20Industria%20Gr%C3%A1fica%20Selva%20S.A.C.,%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios" 
+           class="btn-flotante-ws" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           title="Consultar por WhatsApp (954042504)" 
+           aria-label="Contactar por WhatsApp Oficial">
+          <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.306C8.441 21.528 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+          </svg>
+        </a>
+        <button type="button" class="btn-volver-arriba" id="btnVolverArriba" title="Volver al inicio" aria-label="Volver arriba">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Notificación única para mensajes del catálogo -->
+      <div class="toast-notificacion" id="toastNotificacion" role="status" aria-live="polite">
+        <svg class="toast-icono" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="toastMensaje">Notificación</span>
+      </div>
+
+
+  <!-- ======================== 07. JAVASCRIPT DE LA PÁGINA ================== -->
+  <script src="../script.js"></script>
+  <script src="../animaciones/scroll-fx.js"></script>
+  </body>
+</html>

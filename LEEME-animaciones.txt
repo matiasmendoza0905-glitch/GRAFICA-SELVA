@@ -1,0 +1,16 @@
+ANIMACIONES NUEVAS — Industria Gráfica Selva
+Copia estas carpetas SOBRE tu proyecto GraficaSelva (acepta reemplazar los archivos).
+
+NUEVOS
+  animaciones/scroll-fx.css, scroll-fx.js   -> barra de progreso, indicador lateral con secciones,
+                                               textos que se enfocan, motion blur en títulos, parallax opcional
+  catalogo/css/carrusel.css, catalogo/js/carrusel.js -> carrusel 3D de los cuadros de productos (solo catálogo)
+
+MODIFICADOS (solo se agregaron líneas <link>/<script>, y en catalogo.js el enlace con el carrusel)
+  index.html, contacto/contacto.html, cotizacion/cotizacion.html, catalogo/index.html, catalogo/js/catalogo.js
+
+Notas
+  - Botón "Carrusel / Cuadrícula" junto a "Ordenar por": vuelves a la vista anterior cuando quieras.
+  - Para excluir un bloque de los efectos de texto: data-fx="off". Para animar otro texto: data-fx-texto.
+  - Parallax: <div data-fx-parallax="0.15">.
+  - Si el dispositivo tiene "reducir movimiento", el catálogo abre en cuadrícula y los textos no se animan.

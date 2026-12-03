@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%" role="img" aria-label="Emblema Oficial Industria Gráfica Selva S.A.C.">
+  <defs>
+    <!-- Fondo radial turquesa y verde oscuro -->
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0E9882"/>
+      <stop offset="65%" stop-color="#087F6B"/>
+      <stop offset="100%" stop-color="#05453C"/>
+    </radialGradient>
+
+    <!-- Anillo neón turquesa -->
+    <linearGradient id="neonRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55FFEB"/>
+      <stop offset="50%" stop-color="#35D6C0"/>
+      <stop offset="100%" stop-color="#087F6B"/>
+    </linearGradient>
+
+    <!-- Resplandor -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur1"/>
+      <feGaussianBlur stdDeviation="18" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes del gallito -->
+    <linearGradient id="gYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE885"/>
+      <stop offset="100%" stop-color="#E8C95B"/>
+    </linearGradient>
+    <linearGradient id="gOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA24A"/>
+      <stop offset="100%" stop-color="#F25118"/>
+    </linearGradient>
+    <linearGradient id="gFuchsia" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF389E"/>
+      <stop offset="100%" stop-color="#E91E83"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo circular principal -->
+  <rect width="600" height="600" rx="36" fill="url(#bgGrad)"/>
+
+  <!-- Patrones geométricos de fondo sutiles -->
+  <g stroke="#35D6C0" stroke-width="1.8" stroke-opacity="0.12" fill="none">
+    <path d="M 0 100 L 100 100 L 100 200 L 200 200 L 200 300 L 300 300 L 300 400 L 400 400 L 400 500 L 500 500 L 500 600"/>
+    <path d="M 100 0 L 100 100 L 200 100 L 200 200 L 300 200 L 300 300 L 400 300 L 400 400 L 500 400 L 500 500 L 600 500"/>
+    <path d="M 0 300 L 100 300 L 100 400 L 200 400 L 200 500 L 300 500 L 300 600"/>
+    <path d="M 300 0 L 300 100 L 400 100 L 400 200 L 500 200 L 500 300 L 600 300"/>
+  </g>
+
+  <!-- Anillo neón exterior brillante -->
+  <circle cx="300" cy="300" r="235" stroke="url(#neonRing)" stroke-width="6.5" fill="none" filter="url(#glow)"/>
+  <circle cx="300" cy="300" r="235" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.75" fill="none"/>
+
+  <!-- Cintas flotantes turquesa de diseño -->
+  <path d="M 40 180 C 60 140 100 110 130 135 C 100 160 70 190 40 180 Z" fill="#2ED9C3" opacity="0.85" filter="url(#glow)"/>
+  <path d="M 480 470 C 520 440 550 490 565 525 C 530 520 495 500 480 470 Z" fill="#2ED9C3" opacity="0.85" filter="url(#glow)"/>
+
+  <!-- Destello estelar superior derecho -->
+  <g transform="translate(485, 175)">
+    <circle cx="0" cy="0" r="10" fill="#FFFFFF" filter="url(#glow)"/>
+    <path d="M 0 -35 L 0 35 M -35 0 L 35 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M -18 -18 L 18 18 M -18 18 L 18 -18" stroke="#55FFEB" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Destello estelar inferior izquierdo -->
+  <g transform="translate(115, 425)">
+    <circle cx="0" cy="0" r="8" fill="#FFFFFF" filter="url(#glow)"/>
+    <path d="M 0 -25 L 0 25 M -25 0 L 25 0" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M -13 -13 L 13 13 M -13 13 L 13 -13" stroke="#55FFEB" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Simbolo Gallito de las Rocas central -->
+  <g transform="translate(105, 230) scale(1.18)">
+    <!-- Pico / cresta superior amarilla -->
+    <path d="M 28 36 C 26 31 31 24 38 23 C 44 22 52 24 55 28 C 50 29 44 32 38 35 Z" fill="url(#gYellow)" />
+
+    <!-- Cabeza y cresta Gallito anaranjada -->
+    <path d="M 50 16 C 58 8 72 8 82 17 C 91 26 90 41 84 51 C 77 62 65 65 54 62 C 48 57 52 46 59 44 C 67 42 74 36 71 27 C 68 20 59 20 52 23 C 50 20 50 18 50 16 Z" fill="url(#gOrange)" />
+    
+    <!-- Ojo blanco y pupila -->
+    <circle cx="72" cy="30" r="3.5" fill="#FFFFFF" />
+    <circle cx="72.3" cy="29.8" r="1.6" fill="#172522" />
+
+    <!-- Curva fucsia vibrante -->
+    <path d="M 24 45 C 14 47 6 56 6 67 C 6 78 17 84 27 82 C 22 75 22 64 28 56 C 31 52 28 47 24 45 Z" fill="url(#gFuchsia)" />
+
+    <!-- Ala / curva azul turquesa -->
+    <path d="M 24 56 C 18 64 18 75 24 83 C 33 93 47 91 55 83 C 53 72 45 66 38 60 C 32 55 26 53 24 56 Z" fill="#00C2CB" />
+
+    <!-- Cuello naranja pechera -->
+    <path d="M 54 62 C 60 64 68 59 72 53 C 71 61 63 69 55 72 C 49 69 51 64 54 62 Z" fill="#FF6B35" />
+
+    <!-- Base y cola carbón grafito -->
+    <path d="M 39 70 C 47 67 56 71 58 79 C 60 88 54 99 47 106 C 41 103 40 94 43 86 C 44 80 41 74 39 70 Z" fill="#172522" />
+  </g>
+
+  <!-- Tipografía central -->
+  <g transform="translate(230, 275)">
+    <!-- INDUSTRIA GRÁFICA -->
+    <text x="0" y="0" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-size="18" letter-spacing="3" fill="#FFFFFF">INDUSTRIA <tspan fill="#55FFEB">GRÁFICA</tspan></text>
+    
+    <!-- SELVA -->
+    <text x="0" y="38" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="2" fill="#FFFFFF">SELVA</text>
+    <text x="175" y="38" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="800" font-size="16" fill="#55FFEB">S.A.C.</text>
+
+    <!-- Eslogan -->
+    <text x="0" y="62" font-family="'Montserrat', sans-serif" font-weight="600" font-size="11.5" fill="#E2FAF6" letter-spacing="0.3">
+      Primeros en impresión de alto impacto
+    </text>
+    <!-- Iconos -->
+    <g transform="translate(245, 52) scale(0.6)" stroke="#55FFEB" stroke-width="2" fill="none">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M 9 12 L 11 14 L 15 10"/>
+      <path d="M 32 8 L 38 14 L 46 8"/>
+      <path d="M 34 16 L 42 16"/>
+    </g>
+  </g>
+</svg>

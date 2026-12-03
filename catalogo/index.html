@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Industria Gráfica Selva S.A.C. — Catálogo web y fichas dinámicas de productos: papelería corporativa, publicidad impresa, gran formato, packaging, módulos y displays."
+    />
+    <meta name="theme-color" content="#089279" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C16 2 6 13 6 20a10 10 0 0 0 20 0C26 13 16 2 16 2z' fill='%23089279'/%3E%3Cpath d='M13 19a3.5 3.5 0 0 0 3.5 3.5' stroke='%2335D6C0' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    
+  <!-- Icono de la empresa en la pestaña del navegador -->
+<link rel="icon" type="image/png" href="../imagenes/mascota-selva.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,400..800&family=Inter:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+
+    <title>Industria Gráfica Selva S.A.C. | Catálogo web y fichas de productos</title>
+
+    <!-- Hojas de estilo (mismo orden que en el proyecto original) -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+    <link rel="stylesheet" href="css/producto.css" />
+    <link rel="stylesheet" href="css/carrusel.css" />
+    <link rel="stylesheet" href="../animaciones/scroll-fx.css" />
+    <style>
+/* ===== PORTADA: textos a la izquierda, foto a la derecha ===== */
+/* La foto se escala según el ANCHO de la pantalla, así el letrero siempre cabe completo */
+.portada-fondo::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  /* tamaño según el ANCHO: el letrero siempre cabe completo y llega al borde derecho */
+  background:url("../imagenes/letrero.png") 30.6vw 40% / 132vw auto no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 47%),linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(90deg,transparent 30%,#000 47%),linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+          mask-composite:intersect;
+}
+.portada-contenido{margin:0 auto 0 0 !important;width:min(48%,700px);justify-self:start;}
+
+/* cuadritos flotantes sobre zonas libres de la foto */
+.portada-flota.f1{left:46%;top:7%}
+.portada-flota.f2{right:2%;top:6%}
+.portada-flota.f3{left:46%;bottom:14%}
+.portada-flota.f4{right:2%;bottom:26%}
+@media (max-width:1560px){
+  .portada-flota.f1,.portada-flota.f3,.portada-flota.f4{display:none}
+}
+
+/* texto más resaltado */
+.portada-fondo::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(2,24,20,.80) 0%, rgba(2,24,20,.62) 34%, rgba(2,24,20,.18) 58%, transparent 75%),
+    linear-gradient(270deg, transparent 60%, rgba(2,24,20,.25) 100%);
+}
+.portada-titulo{text-shadow:none;filter:drop-shadow(0 3px 14px rgba(0,0,0,.6))}
+.portada-sub{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.portada-badge{background:rgba(2,24,20,.55)}
+.portada-stat{background:linear-gradient(160deg,rgba(2,24,20,.70),rgba(2,24,20,.45));border-color:rgba(255,255,255,.28)}
+.portada-btn.secundario{background:rgba(2,24,20,.55);border-color:rgba(255,255,255,.6)}
+
+@media (max-width:1500px){
+  .portada-titulo{font-size:clamp(2rem,4.2vw,4.2rem)}
+}
+/* celular y tablet */
+@media (max-width:900px){
+  .portada-fondo::before{background-size:cover;background-position:center;opacity:.45;
+    -webkit-mask-image:none;mask-image:none}
+  .portada-fondo::after{background:rgba(2,24,20,.55)}
+  .portada-contenido{margin:0 auto !important;width:auto;justify-self:center}
+}
+
+</style>
+  </head>
+
+  <body>
+    <div id="cabecera-raiz"></div>
+    <main id="contenido"></main>
+    <div id="pie-raiz"></div>
+    <div id="flotantes-raiz"></div>
+    <noscript>Esta página necesita JavaScript activado para mostrar el catálogo.</noscript>
+
+    <!-- ============================================================
+     IMÁGENES DEL CATÁLOGO  (pegar ANTES de <script src="js/datos.js">)
+     Cada imagen se escribe así:   img("imagenes/mi-foto.jpg"),
+     También acepta una URL:       img("https://...")
+     o la etiqueta completa:       img('<img src="imagenes/mi-foto.jpg">')
+     Respeta el orden y la cantidad: "tarjetas" debe tener 6 imágenes.
+     ============================================================ -->
+<script>
+window.IMG_CATALOGO = (function () {
+    // Devuelve solo la ruta, aunque escribas la etiqueta <img src="..."> completa
+    function img(valor) {
+        var m = /src\s*=\s*["']([^"']+)["']/i.exec(valor);
+        return m ? m[1] : valor;
+    }
+    return {
+        tarjetas: [
+            img("imagenes/brillo.png"),
+            img("imagenes/sectorizado.png"),
+            img("imagenes/trocquelado.png"),
+            img("imagenes/repujado.png"),
+            img("imagenes/hot stamping.png"),
+            img("imagenes/laminado.png"),
+        ],
+        volantes: [
+            img("imagenes/volante 2.png"),
+            img("imagenes/volante.png"),
+            img("imagenes/simulacro.png"),
+            img("imagenes/volante3.png"),
+            img("imagenes/volante4.png"),
+            img("imagenes/volante5.png"),
+            img("imagenes/volante6.png"),
+            img("imagenes/volante7.png"),
+            img("imagenes/volante8.png"),
+            img("imagenes/volante9.png"),
+        ],
+        tripticos: [
+            img("imagenes/selvatrip.png"),
+            img("imagenes/1.png"),
+            img("imagenes/2.png"),
+            img("imagenes/triptico2.png"),
+        ],
+        programas: [
+            img("imagenes/programa4.jpeg"),
+            img("imagenes/pro.png"),
+            img("imagenes/programa3.jpeg"),
+            img("imagenes/programa1.png"),
+            img("imagenes/programa5.jpeg"),
+        ],
+        membretes: [
+            img("imagenes/licencia.png"),
+            img("imagenes/men.png"),
+            img("imagenes/membrete.png"),
+            img("imagenes/membrete2.png"),
+            img("imagenes/membrete1.png"),
+            img("imagenes/membrete3.png"),
+        ],
+        comprobantes: [
+            img("imagenes/tw.png"),
+            img("imagenes/formato1.jpeg"),
+            img("imagenes/formato2.jpeg"),
+            img("imagenes/formato3.jpeg"),
+            img("imagenes/formato4.jpeg"),
+            img("imagenes/formato5.png"),
+            img("imagenes/formato6.png"),
+            
+        ],
+        folders: [
+            img("imagenes/folder.png"),
+            img("imagenes/rio.png"),
+            img("imagenes/der.png"),
+            img("imagenes/fol.png"),
+            img("imagenes/folder1.jpeg"),
+            img("imagenes/folder2.png"),
+            img("imagenes/folder3.png"),
+        ],
+        sellos: [
+            img("imagenes/sellos.jpeg"),
+            img("imagenes/sd.png"),
+            img("imagenes/selloggg.png"),
+            img("imagenes/sellos1.png"),
+        ],
+        stickers: [
+            img("imagenes/cafe2.png"),
+            img("imagenes/n1.png"),
+            img("imagenes/cafe4.png"),
+            img("imagenes/n2.png"),
+            img("imagenes/etiquetab1.png"),
+            img("imagenes/n3.png"),
+            img("imagenes/cafe3.png"),
+            img("imagenes/n3.png"),
+            img("imagenes/cafe.png"),
+            img("imagenes/n4.png"),
+            img("imagenes/etiquetab2.png"),
+            img("imagenes/n5.png"),
+            img("imagenes/etiquetab3.jpeg"),
+            img("imagenes/etiquetab4.png"),
+            img("imagenes/etiquetab5.png"),
+        ],
+        banners: [
+            img("imagenes/banner1.jpeg"),
+            img("imagenes/banner2.png"),
+            img("imagenes/banner3.png"),
+            img("imagenes/banner4.jpeg"),
+            img("imagenes/banner5.png"),
+            img("imagenes/banner6.png"),
+            img("imagenes/banner7.jpeg"),
+            img("imagenes/banner9.jpeg"),
+            img("imagenes/banner10.png"),
+            img("imagenes/banner11.png"),
+            
+        ],
+        moduloPublicitario: [
+            img("imagenes/modu.png"),
+            img("imagenes/lobu.png"),
+            img("imagenes/modulo.png"),
+        ],
+        parantePublicitario: [
+            img("imagenes/parante1.png"),
+            img("imagenes/parante2.png"),
+            img("imagenes/parante3.png"),
+            img("imagenes/parante4.png"),
+            img("imagenes/parante5.png"),
+            img("imagenes/parante6.png"),
+            img("imagenes/parant7.png"),
+            img("imagenes/parante8.png"),
+            img("imagenes/parante9.png"),
+            img("imagenes/parante10.png"),
+            img("imagenes/parante11.png"),
+            img("imagenes/parante12.png"),
+        ],
+        rollScreen: [
+            img("imagenes/screem.png"),
+            img("imagenes/ban.png"),
+            img("imagenes/roll.png"),
+            img("imagenes/peru.jpeg"),
+            img("imagenes/celeste.jpeg"),
+        ],
+        displaysMesa: [
+            img("imagenes/puerto.png"),
+            img("imagenes/mesa2.jpeg"),
+            img("imagenes/mesa3.png"),
+            img("imagenes/mesa4.jpeg"),
+            img("imagenes/mesa5.jpeg"),
+            img("imagenes/mesa6.jpeg"),
+            img("imagenes/mesa7.png"),
+            img("imagenes/mesa8.jpeg"),
+            img("imagenes/mesa9.png"),
+            img("imagenes/mesa10.png"),
+        ],
+        cartasMenu: [
+            img("imagenes/marino.png"),
+            img("imagenes/menu.png"),
+            img("imagenes/enfru.png"),
+            img("imagenes/carta.png"),
+            img("imagenes/carta1.png"),
+            img("imagenes/cartace.png"),
+            img("imagenes/carta2.png"),
+            img("imagenes/carta3.png"),
+            img("imagenes/carta4.png"),
+            img("imagenes/carta5.png"),
+        ],
+        detalleRecordatorio: [
+            img("imagenes/detalle1.jpeg"),
+            img("imagenes/detalle2.jpeg"),
+            img("imagenes/detalle3.jpeg"),
+            img("imagenes/detalle4.jpeg"),
+            img("imagenes/detalle5.jpeg"),
+            img("imagenes/detalle6.jpeg"),
+            img("imagenes/detalle7.png"),
+            img("imagenes/detalle8.png"),
+            img("imagenes/detalle9.png"),
+            img("imagenes/detalle10.png"),
+        ],
+        letrerosLuminosos: [
+            img("imagenes/letrero1.jpeg"),
+            img("imagenes/letrero2.jpeg"),
+            img("imagenes/letrero3.jpeg"),
+            img("imagenes/letrero4.jpeg"),
+            img("imagenes/letrero5.jpeg"),
+            img("imagenes/letrero6.jpeg"),
+            img("imagenes/letrero7.png"),
+            img("imagenes/letrero8.jpeg"),
+            img("imagenes/letrero9.png"),
+            img("imagenes/letrero10.jpeg"),
+            img("imagenes/letrero11.png"),
+            img("imagenes/letrero12.png"),
+            img("imagenes/letrero13.png"),
+        ],
+        trofeos: [
+            img("imagenes/trofeojt.jpeg"),
+            img("imagenes/trofeo.jpeg"),
+            img("imagenes/trofeo1.jpeg"),
+            img("imagenes/trofeo2.jpeg"),
+            img("imagenes/trofeo3.jpeg"),
+            img("imagenes/trofeo4.jpeg"),
+            img("imagenes/trofeo5.jpeg"),
+            img("imagenes/trofeo10.png"),
+            img("imagenes/trofeo8.png"),
+            img("imagenes/trofeo13.png"),
+            img("imagenes/trofeo14.png"),
+            img("imagenes/trofeo15.png"),
+            img("imagenes/trofeo6.jpeg"),
+            img("imagenes/trofeo11.png"),
+            img("imagenes/trofeo9.png"),
+            img("imagenes/trofeo7.png"),
+            img("imagenes/trofeo12.png"),
+        ],
+        llaverosPersonalizados: [
+            img("imagenes/llavero.png"),
+            img("imagenes/llavero1.png"),
+            img("imagenes/llavero2.png"),
+            img("imagenes/llavero3.png"),
+            img("imagenes/llavero4.png"),
+            img("imagenes/llavero5.png"),
+            img("imagenes/llavero8.png"),
+            img("imagenes/llavero9.png"),
+            img("imagenes/llavero10.png"),
+            img("imagenes/llavero11.png"),
+            img("imagenes/llavero12.png"),
+            img("imagenes/llavero13.png"),
+            img("imagenes/llavero14.png"),
+            img("imagenes/llavero15.png"),
+            img("imagenes/llavero16.png"),
+            img("imagenes/llavero17.png"),
+            img("imagenes/llavero18.png"),
+            img("imagenes/llavero19.png"),
+            img("imagenes/llavero20.png"),
+            img("imagenes/llavero21.png"),
+            img("imagenes/llavero22.png"),
+        ],
+        diplomasMedallas: [
+            img("imagenes/diploma1.jpeg"),
+            img("imagenes/diploma2.png"),
+            img("imagenes/diploma3.png"),
+            img("imagenes/diploma4.png"),
+            img("imagenes/diploma5.png"),
+            img("imagenes/diploma6.png"),
+            img("imagenes/diploma7.png"),
+            img("imagenes/medalla1.png"),
+            img("imagenes/medalla2.png"),
+            img("imagenes/medalla3.png"),
+            img("imagenes/medalla4.png"),
+            img("imagenes/medalla5.png"),
+            img("imagenes/medalla6.png"),
+            img("imagenes/medalla7.png"),
+            img("imagenes/medalla8.png"),
+            img("imagenes/medalla9.png"),
+            
+        ],
+        calendarios: [
+            img("imagenes/calendario.png"),
+            img("imagenes/calendario1.png"),
+            img("imagenes/calendario3.png"),
+            img("imagenes/calendario4.png"),
+            img("imagenes/calendario6.jpg"),
+            img("imagenes/calendario7.jpg"),
+            img("imagenes/calendario8.jpg"),
+            img("imagenes/calendario9.jpg"),
+            img("imagenes/calendario10.jpg"),
+        ],
+        prensa: [
+            img("https://images.pexels.com/photos/6620963/pexels-photo-6620963.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"),
+            img("https://images.pexels.com/photos/9550363/pexels-photo-9550363.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"),
+            img("https://images.pexels.com/photos/37394506/pexels-photo-37394506.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"),
+            img("https://images.pexels.com/photos/6620970/pexels-photo-6620970.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"),
+            img("https://images.pexels.com/photos/19837529/pexels-photo-19837529.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"),
+            img("https://images.pexels.com/photos/10960792/pexels-photo-10960792.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"),
+        ],
+    };
+})();
+</script>
+
+
+
+    <!-- Scripts clásicos (sin módulos: funciona abriendo el archivo directamente) -->
+    <script src="js/datos.js"></script>
+    <script src="js/iconos.js"></script>
+    <script src="js/comunes.js"></script>
+    <script src="js/carrusel.js"></script>
+    <script src="js/inicio.js"></script>
+    <script src="js/catalogo.js"></script>
+    <script src="js/producto.js"></script>
+    <script src="js/main.js"></script>
+    <script src="../animaciones/scroll-fx.js"></script>
+  </body>
+</html>

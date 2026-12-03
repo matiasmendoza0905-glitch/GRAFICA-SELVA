@@ -1,0 +1,20 @@
+Catálogo web — Industria Gráfica Selva S.A.C. (solo HTML, CSS y JavaScript)
+
+Cómo usarlo: abre index.html en el navegador, o sube toda la carpeta a cualquier hosting estático.
+No necesita Node, npm, React ni compilar nada.
+
+index.html        -> estructura base
+css/base.css      -> reinicio de estilos (lo que antes hacía Tailwind automáticamente)
+css/styles.css  -> estilo general (cabecera, pie, botones) con el diseño de Selva
+css/catalogo.css -> portada animada, buscador, filtros y tarjetas del catálogo (diseño Selva)
+css/producto.css -> sin cambios
+imagenes/       -> logo y mascota usados en cabecera y pie
+(Se quitaron los bloques Servicios, Nosotros y Contacto.)
+js/datos.js       -> productos, categorías, precios y funciones del catálogo
+js/iconos.js      -> iconos SVG
+js/comunes.js     -> rutas, cabecera, pie, notificaciones y utilidades
+js/inicio.js, catalogo.js, producto.js -> las tres páginas
+js/main.js        -> arranque y eventos
+
+Rutas (igual que antes): index.html#/inicio · #/catalogo · #/producto?id=tarjetas
+Para editar productos o precios: js/datos.js

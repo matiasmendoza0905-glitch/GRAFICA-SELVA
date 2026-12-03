@@ -1,0 +1,50 @@
+/* ============================================================
+   scroll-fx.css — animaciones de scroll (estilo "scrollytelling")
+   Usa SOLO los colores y la fuente que ya tiene tu página.
+   Efectos: barra de progreso, indicador lateral con secciones,
+   textos que se enfocan al aparecer y encabezados con motion blur.
+   ============================================================ */
+
+/* ---------- Barra de progreso superior ---------- */
+.fx-progreso{position:fixed;top:0;left:0;right:0;height:4px;z-index:2000;pointer-events:none;background:rgba(8,146,121,.10)}
+.fx-progreso i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);will-change:transform;
+  background:linear-gradient(90deg,var(--turquesa-luminoso,#35d6c0),var(--verde-principal,#089279) 55%,var(--fucsia,#e91e83));
+  box-shadow:0 0 12px rgba(233,30,131,.45)}
+
+/* ---------- Indicador vertical lateral ---------- */
+.fx-lateral{position:fixed;right:clamp(8px,1.3vw,22px);top:50%;transform:translateY(-50%);z-index:900;
+  display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;
+  font-family:var(--fuente-principal,"Montserrat",system-ui,sans-serif)}
+.fx-lat-pct{font-weight:800;font-size:.68rem;letter-spacing:.02em;color:var(--verde-oscuro,#087d6c);background:#fff;
+  border:1px solid var(--gris-borde,#dce9e5);border-radius:99px;padding:3px 8px;box-shadow:0 4px 14px rgba(8,146,121,.16);min-width:42px;text-align:center}
+.fx-lat-pista{position:relative;width:4px;height:min(42vh,360px);border-radius:4px;background:rgba(8,146,121,.18)}
+.fx-lat-relleno{position:absolute;inset:0;border-radius:4px;transform-origin:50% 0;transform:scaleY(var(--p,0));
+  background:linear-gradient(180deg,var(--turquesa-luminoso,#35d6c0),var(--fucsia,#e91e83))}
+.fx-lat-cabeza{position:absolute;left:50%;top:calc(var(--p,0) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--fucsia,#e91e83);box-shadow:0 0 0 4px rgba(233,30,131,.22),0 0 16px rgba(233,30,131,.55)}
+.fx-lat-puntos{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.fx-lat-puntos li{position:absolute;left:50%;width:0;height:0}
+.fx-lat-punto{position:absolute;left:-6px;top:-6px;width:12px;height:12px;padding:0;border-radius:50%;cursor:pointer;pointer-events:auto;
+  background:#fff;border:2px solid var(--verde-principal,#089279);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .25s,border-color .25s}
+.fx-lat-punto:hover,.fx-lat-punto:focus-visible{transform:scale(1.35)}
+.fx-lat-punto.activo{background:var(--turquesa-luminoso,#35d6c0);border-color:var(--verde-oscuro,#087d6c)}
+.fx-lat-punto span{position:absolute;right:24px;top:50%;translate:8px -50%;white-space:nowrap;opacity:0;pointer-events:none;
+  background:var(--verde-noche,#006f60);color:#fff;font-weight:700;font-size:.72rem;padding:5px 11px;border-radius:9px;
+  transition:opacity .2s,translate .25s}
+.fx-lat-punto:hover span,.fx-lat-punto:focus-visible span{opacity:1;translate:0 -50%}
+@media (max-width:900px),(max-height:520px){.fx-lateral{display:none}}
+
+/* ---------- Textos que se enfocan al aparecer ---------- */
+.fx-pal{display:inline-block;opacity:0;filter:blur(12px);transform:translate3d(0,.45em,0);
+  transition:opacity .7s ease,filter .85s ease,transform .85s cubic-bezier(.2,.8,.2,1);
+  transition-delay:calc(var(--i,0) * 38ms)}
+.fx-visible .fx-pal,.fx-visible.fx-pal{opacity:1;filter:none;transform:none}
+
+/* ---------- Elementos con parallax (data-fx-parallax="0.15") ---------- */
+[data-fx-parallax]{will-change:translate}
+
+/* ---------- Movimiento reducido: sin efectos de movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .fx-pal{opacity:1;filter:none;transform:none;transition:none}
+  .fx-lat-punto,.fx-lat-punto span{transition:none}
+}

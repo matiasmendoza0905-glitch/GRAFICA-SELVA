@@ -1,0 +1,79 @@
+/* ============================================================
+   carrusel.css — carrusel 3D del catálogo (solo las tarjetas)
+   Colores y fuente: los mismos de tu página (variables de styles.css).
+   ============================================================ */
+
+/* ---------- Botones para cambiar de vista ---------- */
+.cv-vista{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:#f3f8f6;border:1.5px solid var(--cg-line,#d9e8e4)}
+.cv-vista-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:99px;background:transparent;cursor:pointer;
+  font:700 .8rem var(--fuente-principal,"Montserrat",system-ui,sans-serif);color:var(--cg-v,#0b6b5c);transition:background .25s,color .25s,box-shadow .25s}
+.cv-vista-btn:hover{background:#e0f4ee}
+.cv-vista-btn[aria-pressed="true"]{background:var(--cg-v,#0b6b5c);color:#fff;box-shadow:0 6px 14px rgba(11,107,92,.28)}
+.catalogo-barra-estado{row-gap:12px}
+.catalogo-barra-estado .cv-vista{margin-left:auto;margin-right:14px}
+@media (max-width:620px){.catalogo-barra-estado .cv-vista{margin:0 auto 0 0}}
+
+/* ---------- Escena ---------- */
+.cv-escena{position:relative}
+.cv-escena:not(.cv-on) .cv-fondo,
+.cv-escena:not(.cv-on) .cv-ctrl{display:none}
+
+.cv-escena.cv-on{overflow:hidden;border-radius:var(--radio-xl,34px);padding:30px 0 12px;margin-bottom:1.6rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(223,251,245,.55));border:1px solid var(--cg-line,#d9e8e4)}
+
+/* círculo de color + texto circular que gira detrás */
+.cv-fondo{position:absolute;left:0;right:0;top:0;bottom:70px;display:grid;place-items:center;pointer-events:none;z-index:0}
+.cv-anillo{width:min(125vw,800px);aspect-ratio:1;flex:none;animation:cvGiro 90s linear infinite;filter:drop-shadow(0 30px 50px rgba(5,107,91,.28))}
+.cv-anillo-giro{transform-origin:300px 300px}
+.cv-anillo-texto{font-family:var(--fuente-principal,"Montserrat",system-ui,sans-serif);font-weight:900;font-size:40px;letter-spacing:.04em;fill:#fff;opacity:.95}
+.cv-pto{fill:var(--fucsia-claro,#ff6db4);font-size:.6em}
+@keyframes cvGiro{to{transform:rotate(360deg)}}
+
+/* ---------- Tarjetas dentro del carrusel ---------- */
+.catalogo-grid.cv-on{display:block !important;position:relative;z-index:1;width:100%;margin:0 !important;
+  perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-4px;border-radius:var(--radio-lg,24px)}
+.catalogo-grid.cv-on.cv-arrastrando{cursor:grabbing}
+.cv-on .cg-card{position:absolute;left:50%;top:18px;width:var(--cv-w,320px);margin-left:calc(var(--cv-w,320px) / -2);
+  opacity:0;translate:0 0;backface-visibility:hidden;transform-origin:50% 55%;
+  box-shadow:0 18px 34px -16px rgba(5,107,91,.45);
+  transition:box-shadow .3s !important;
+  animation:cvFlota 6s ease-in-out infinite;animation-delay:calc(var(--k,0) * -.9s)}
+.cv-on .cg-card:not(.cv-vis){animation:none}
+.cv-on .cg-card.cv-vis{will-change:transform,opacity,filter}
+.cv-on .cg-card.cv-activa{box-shadow:0 34px 60px -22px rgba(5,107,91,.6)}
+.cv-on .cg-card:not(.cv-activa){cursor:pointer}
+.cv-on .cg-card:not(.cv-activa) .cg-acc{pointer-events:none}
+.cv-on .cg-ph img{pointer-events:none;-webkit-user-drag:none}
+@keyframes cvFlota{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.cv-escena.cv-fuera .cg-card,.cv-escena.cv-fuera .cv-anillo{animation-play-state:paused}
+
+/* ---------- Flechas y contador ---------- */
+.cv-ctrl{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:18px;padding:14px 0 6px}
+.cv-escena.cv-uno .cv-ctrl{display:none}
+.cv-flecha{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:#fff;color:var(--verde-oscuro,#087d6c);border:2px solid var(--verde-principal,#089279);box-shadow:0 8px 18px rgba(8,146,121,.22);
+  transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .25s,color .25s,border-color .25s,opacity .25s}
+.cv-flecha:hover:not(:disabled){background:var(--fucsia,#e91e83);border-color:var(--fucsia,#e91e83);color:#fff;transform:scale(1.1)}
+.cv-flecha:disabled{opacity:.4;cursor:default}
+.cv-cuenta{min-width:86px;text-align:center;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--gris-borde,#dce9e5);
+  font:700 .85rem var(--fuente-principal,"Montserrat",system-ui,sans-serif);color:var(--verde-oscuro,#087d6c);box-shadow:0 6px 14px rgba(8,146,121,.14)}
+.cv-cuenta b{color:var(--fucsia,#e91e83);font-weight:800}
+.cv-cuenta i{font-style:normal}
+
+/* ---------- Etiqueta que sigue al cursor ---------- */
+.cv-etiqueta{position:fixed;left:0;top:0;z-index:1300;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+.cv-etiqueta.visible{opacity:1}
+.cv-etiqueta span{display:block;max-width:230px;padding:7px 14px;border-radius:99px;background:var(--fucsia,#e91e83);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:800 .74rem var(--fuente-principal,"Montserrat",system-ui,sans-serif);letter-spacing:.01em;box-shadow:0 8px 20px rgba(233,30,131,.4)}
+
+/* ---------- Celular ---------- */
+@media (max-width:620px){
+  .cv-escena.cv-on{border-radius:var(--radio-lg,24px);padding-top:22px}
+  .cv-flecha{width:42px;height:42px}
+}
+@media (pointer:coarse){.cv-etiqueta{display:none}}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  .cv-on .cg-card,.cv-anillo{animation:none}
+}
